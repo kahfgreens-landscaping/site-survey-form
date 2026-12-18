@@ -361,4 +361,61 @@ $("#copySummaryBtn").addEventListener("click", async () => {
   catch { $("#summaryBox").select(); document.execCommand("copy"); }
 });
 
+function summarySections(v) {
+  const s = v.survey || {};
+  return [
+    ["Client & property", [
+      ["Client", v.client_name || "-"], ["Phone", v.phone || "-"], ["Email", v.email || "-"],
+      ["Property", v.property_type || "-"], ["Community", v.community || "-"],
+      ["Address", v.address || "-"], ["Visit", fmtDateTime(v.visit_date)],
+      ["Status", v.status || "scheduled"]
+    ]],
+    ["Scope & pre-visit", [
+      ["Scope", (v.scope || []).join(", ") || "-"], ["Area size", s.area_size || "-"],
+      ["Sun / shade", s.sun_shade || "-"], ["Water point", s.water_point || "-"],
+      ["Existing irrigation", s.existing_irrigation || "-"], ["Existing site", s.existing_site || "-"],
+      ["Budget", s.budget || "-"], ["Deadline", s.deadline || "-"], ["NOC", s.noc || "-"],
+      ["Decision maker", s.decision_maker || "-"], ["Maintenance", s.maintenance || "-"],
+      ["Priorities", s.priorities || "-"], ["Risks", s.risks || "-"]
+    ]],
+    ["Measurements & BOQ", [
+      ["Measurements", (v.measurements || []).map(m => `${m.label || "-"} ${m.value || ""}${m.unit ? " " + m.unit : ""}`).join(", ") || "-"],
+      ["BOQ", (v.boq || []).map(b => `${b.item || "-"} ${b.qty || ""}${b.unit ? " " + b.unit : ""}${b.spec ? " — " + b.spec : ""}`).join(", ") || "-"],
+      ["Uplift", s.uplift ? s.uplift + "%" : "To confirm"], ["Quote by", s.quote_by || "-"]
+    ]]
+  ];
+}
+
+function openSummaryView() {
+  if (!current) return;
+  updateSummary();
+  const v = collect();
+  $("#summaryDialogMeta").textContent =
+    `Created ${fmtDateTime(v.created_at)} · Updated ${fmtDateTime(v.updated_at)} (Dubai)`;
+  $("#summaryDocument").innerHTML =
+    `<header class="pdf-brand"><img src="assets/kahf-greens-logo.png" alt="Kahf Greens"><div><h1>KAHF GREENS</h1><p>Site Visit Summary</p></div></header>` +
+    summarySections(v).map(([title, rows]) =>
+      `<section><h2>${esc(title)}</h2><div class="summary-grid">${rows.map(([label, value]) =>
+        `<div><strong>${esc(label)}</strong><p>${esc(value)}</p></div>`).join("")}</div></section>`
+    ).join("");
+  $("#summaryDialog").showModal();
+}
+
+function sendWhatsapp() {
+  if (!current) return;
+  updateSummary();
+  const phone = (current.phone || "").replace(/\D/g, "");
+  const normalized = phone.startsWith("971") ? phone : phone ? "971" + phone.replace(/^0/, "") : "";
+  const url = normalized
+    ? `https://wa.me/${normalized}?text=${encodeURIComponent($("#summaryBox").value)}`
+    : `https://wa.me/?text=${encodeURIComponent($("#summaryBox").value)}`;
+  window.open(url, "_blank", "noopener");
+}
+
+$("#viewSummaryBtn").addEventListener("click", openSummaryView);
+$("#sendWhatsappBtn").addEventListener("click", sendWhatsapp);
+$("#dialogWhatsappBtn").addEventListener("click", sendWhatsapp);
+$("#closeSummaryBtn").addEventListener("click", () => $("#summaryDialog").close());
+$("#printSummaryBtn").addEventListener("click", () => window.print());
+
 init();

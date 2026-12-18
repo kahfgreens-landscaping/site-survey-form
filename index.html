@@ -54,15 +54,17 @@
           <h2>Site visits</h2>
           <button id="newVisitBtn" class="btn primary" type="button">+ New visit</button>
         </div>
-        <input id="searchInput" type="search" placeholder="Search client, community, date…">
-        <select id="statusFilter">
-          <option value="">All statuses</option>
-          <option value="scheduled">Scheduled</option>
-          <option value="visited">Visited</option>
-          <option value="quote_sent">Quote sent</option>
-          <option value="won">Won</option>
-          <option value="lost">Lost</option>
-        </select>
+        <div class="inbox-tools">
+          <input id="searchInput" type="search" placeholder="Search mail">
+          <select id="statusFilter" aria-label="Filter by status">
+            <option value="">All statuses</option>
+            <option value="scheduled">Scheduled</option>
+            <option value="visited">Visited</option>
+            <option value="quote_sent">Quote sent</option>
+            <option value="won">Won</option>
+            <option value="lost">Lost</option>
+          </select>
+        </div>
         <div id="visitList" class="visit-list"></div>
       </aside>
 
@@ -75,6 +77,8 @@
           </div>
           <div class="row">
             <span id="saveState" class="save-state">Saved</span>
+            <button id="viewSummaryBtn" class="btn" type="button">View summary</button>
+            <button id="sendWhatsappBtn" class="btn whatsapp" type="button">WhatsApp</button>
             <button id="copySummaryBtn" class="btn" type="button">Copy summary</button>
             <button id="deleteVisitBtn" class="btn danger" type="button">Delete</button>
           </div>
@@ -175,6 +179,21 @@
     </div>
   </section>
 </main>
+
+<dialog id="summaryDialog" class="summary-dialog">
+  <div class="summary-toolbar">
+    <div>
+      <h2>Site visit summary</h2>
+      <p class="muted small" id="summaryDialogMeta"></p>
+    </div>
+    <div class="summary-actions">
+      <button id="dialogWhatsappBtn" class="btn whatsapp" type="button">Send WhatsApp</button>
+      <button id="printSummaryBtn" class="btn primary" type="button">Print / Save PDF</button>
+      <button id="closeSummaryBtn" class="btn" type="button" aria-label="Close summary">Close</button>
+    </div>
+  </div>
+  <article id="summaryDocument" class="summary-document"></article>
+</dialog>
 
 <footer class="muted small center">Kahf Greens internal team tool · Private — login required · Data stored in your own free Supabase project</footer>
 
