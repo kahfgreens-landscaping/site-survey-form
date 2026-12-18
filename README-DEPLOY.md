@@ -1,8 +1,10 @@
 # Kahf Greens — Site Visit Survey (Team Version)
 
-Free team webpage for recording site visits in any browser: client details,
-pre-visit survey, checklists, measurements, photos, voice notes, timestamped
-notes and BOQ handoff quantities — every visit auto-saves with date & time.
+**Kahf Greens Site Survey Form** is a private, mobile-friendly team application
+for recording complete landscaping site visits. It captures client and property
+details, pre-visit requirements, on-site checklists, measurements, photos, voice
+notes, timestamped notes, and BOQ quantities. Every visit is securely stored and
+auto-saves with its creation and update date and time.
 
 - **Hosting:** Vercel (free static site)
 - **Database, login & file storage:** Supabase (free tier)
