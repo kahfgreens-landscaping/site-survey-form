@@ -105,8 +105,14 @@ function openVisit(id) {
   if (!current) return;
   $("#emptyEditor").classList.add("hidden");
   $("#editor").classList.remove("hidden");
+  $("#appView").classList.add("mobile-editor-open");
   fillEditor(); renderList(); loadNotes(); loadMedia();
 }
+
+$("#backToVisitsBtn").addEventListener("click", () => {
+  $("#appView").classList.remove("mobile-editor-open");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
 
 function fillEditor() {
   const v = current;
