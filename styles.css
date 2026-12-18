@@ -1,0 +1,50 @@
+:root{--green:#1f5c3d;--green2:#2e7d52;--light:#e8f2ec;--ink:#1c2b22;--muted:#64766b;--danger:#b3261e;--border:#cfe0d5}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f3f7f4;color:var(--ink)}
+.topbar{background:var(--green);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topbar h1{margin:0;font-size:20px}.topbar p{margin:2px 0 0;font-size:13px;opacity:.9}
+main{max-width:1280px;margin:18px auto;padding:0 14px}
+.card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.narrow{max-width:440px;margin:40px auto}
+.hidden{display:none!important}
+label{display:block;font-weight:600;font-size:14px;margin:8px 0}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--border);border-radius:9px;font:inherit;margin-top:4px;background:#fff}
+textarea{resize:vertical}
+.btn{border:1px solid var(--green);background:#fff;color:var(--green);padding:9px 14px;border-radius:9px;cursor:pointer;font:inherit;font-weight:600}
+.btn:hover{background:var(--light)}.btn.primary{background:var(--green);color:#fff}.btn.primary:hover{background:var(--green2)}
+.btn.ghost{background:transparent;color:#fff;border-color:#fff}.btn.danger{border-color:var(--danger);color:var(--danger)}
+.btn.big{width:100%;padding:13px}.btn.recording{background:var(--danger);color:#fff;border-color:var(--danger)}
+.file-btn{display:inline-block;margin:0}
+.row{display:flex;gap:10px;align-items:center}.row.between{justify-content:space-between}.row.wrap{flex-wrap:wrap}
+.row input{flex:1}
+.layout{display:grid;grid-template-columns:330px 1fr;gap:16px;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:1fr}}
+.visit-list{margin-top:12px;display:flex;flex-direction:column;gap:8px;max-height:70vh;overflow:auto}
+.visit-item{border:1px solid var(--border);border-radius:10px;padding:10px;cursor:pointer;text-align:left;background:#fff;width:100%}
+.visit-item:hover,.visit-item.active{background:var(--light)}
+.visit-item b{display:block}.visit-item span{font-size:12px;color:var(--muted)}
+.badge{display:inline-block;background:var(--light);color:var(--green);border-radius:99px;padding:2px 9px;font-size:12px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 14px}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--border);border-radius:99px;padding:7px 12px;cursor:pointer;font-weight:600;font-size:13px;margin:0}
+.chip input{width:auto;margin:0 6px 0 0}.chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+.check{display:flex;gap:9px;align-items:flex-start;font-weight:500;padding:6px 0;border-bottom:1px dashed #e3ede6}
+.check input{width:auto;margin-top:3px}
+h3{margin:26px 0 6px;color:var(--green);border-top:1px solid var(--border);padding-top:16px}
+h4{margin:10px 0 4px}
+.dyn-row{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;margin:6px 0}
+.dyn-row.boq{grid-template-columns:2fr .7fr .7fr 2fr auto}
+@media(max-width:640px){.dyn-row,.dyn-row.boq{grid-template-columns:1fr 1fr}}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:12px}
+.photo-grid figure{margin:0;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.photo-grid img{width:100%;height:140px;object-fit:cover;display:block}
+figcaption{font-size:12px;padding:7px;color:var(--muted)}
+.media-item{border:1px solid var(--border);border-radius:10px;padding:10px;margin:8px 0}
+.media-item audio{width:100%}
+.note{border-left:4px solid var(--green2);background:var(--light);padding:9px 12px;border-radius:0 9px 9px 0;margin:8px 0}
+.note time{font-size:12px;color:var(--muted);display:block}
+.muted{color:var(--muted)}.small{font-size:12px}.center{text-align:center}.error{color:var(--danger);font-weight:600}
+.save-state{font-size:13px;color:var(--green);font-weight:700}
+footer{padding:20px}
+code{background:var(--light);padding:1px 6px;border-radius:5px}
